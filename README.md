@@ -39,3 +39,16 @@ The existing list screen uses a configured Firebase Realtime Database endpoint. 
 - Run `flutter analyze` and `flutter test` before proposing code changes.
 
 These are recommended checks, not completed test results.
+
+## Network failure regression scenarios
+
+Use a disposable database for these manual checks.
+
+| Scenario | What to inspect |
+| --- | --- |
+| Offline on launch | Loading ends and an error or retry path is available. |
+| Connection drops while adding | No duplicate item is created when retrying; verify against the database. |
+| Delete request rejected | Compare the visible list with the database after reloading. |
+| Empty database response | The screen shows an empty state rather than a parsing error. |
+
+Record actual behavior separately; these scenarios are not assertions that the app currently passes.
