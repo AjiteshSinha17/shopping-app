@@ -52,3 +52,7 @@ Use a disposable database for these manual checks.
 | Empty database response | The screen shows an empty state rather than a parsing error. |
 
 Record actual behavior separately; these scenarios are not assertions that the app currently passes.
+
+## Safe test data lifecycle
+
+For manual integration checks, use an isolated development database. Start with an empty list, create a uniquely named disposable item, record its quantity and category, reload the screen to verify persistence, then remove only that item. Reload again to compare the visible state with persisted data. If a request times out, inspect the database before retrying to avoid duplicate writes. Record any mismatch as a defect rather than assuming the operation succeeded. Never clear a shared database as part of cleanup.
